@@ -6,7 +6,7 @@ Minimal Node project template for Codex-generated projects under `/home`.
 
 - `.npmrc` blocks lifecycle scripts and forces exact package saves.
 - `npm run check:supply-chain` scans dependency manifests, lockfiles, workflow files, editor automation, and `node_modules` payload filenames.
-- Mini Shai-Hulud / TanStack IOC candidates are omitted from generated project choices and logged.
+- Mini Shai-Hulud / TanStack IOC candidates are omitted from generated project choices and logged to project-local `supply-chain-omissions.log`.
 - GitHub Actions runs the same supply-chain check on push and pull request.
 
 ## Usage

@@ -11,24 +11,14 @@ const sanitize = (value) =>
     .slice(0, 300);
 
 const line = `${new Date().toISOString()} | ${root} | ${sanitize(item)} | ${sanitize(reason)} | ${sanitize(replacement)}\n`;
+const logPath = path.join(root, "supply-chain-omissions.log");
 
-for (const logPath of [
-  path.join(root, "supply-chain-omissions.log"),
-  "/home/supply-chain-omissions.log",
-]) {
-  try {
-    if (!fs.existsSync(logPath)) {
-      fs.writeFileSync(
-        logPath,
-        "# Supply-chain omission log\n# Format: ISO-8601 time | project path | omitted item | reason | replacement or action\n",
-      );
-    }
-    fs.appendFileSync(logPath, line);
-  } catch (error) {
-    if (logPath === path.join(root, "supply-chain-omissions.log")) {
-      throw error;
-    }
-  }
+if (!fs.existsSync(logPath)) {
+  fs.writeFileSync(
+    logPath,
+    "# Supply-chain omission log\n# Format: ISO-8601 time | project path | omitted item | reason | replacement or action\n",
+  );
 }
 
+fs.appendFileSync(logPath, line);
 console.log(line.trimEnd());
