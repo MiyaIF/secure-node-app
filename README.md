@@ -12,6 +12,11 @@
 - CI では依存関係を install する前にも supply-chain チェックを実行し、Git URL dependency が混入した状態で `npm ci` に進まないようにします。
 - 任意で Git の `pre-commit` hook を有効化し、コミット前にも同じチェックを実行できます。
 
+## 含まれないガード（限界）
+- 感染後の対応、つまり gh-token-monitor 停止、シークレット失効、GitHub Actions cache 削除までは自動化していません。
+- 「公開直後 N 日以内の新規バージョンを使わない」クールダウン戦略はまだ入っていません。
+- ローカルでユーザーが直接 npm install <git-url> を実行する瞬間までは完全には止められません。CI と pre-commit では止まります。
+
 ## 新規プロジェクト作成手順
 
 1. dotfile を含めてテンプレート一式をコピーします。
