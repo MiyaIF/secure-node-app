@@ -1,0 +1,11 @@
+{
+  "name": "secure-node-app-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A minimal Node project template with supply-chain guardrails for Codex-generated projects.",
+  "type": "module",
+  "scripts": {
+    "check:supply-chain": "node scripts/check-supply-chain.mjs",
+    "log:omission": "node scripts/log-omission.mjs"
+  }
+}
