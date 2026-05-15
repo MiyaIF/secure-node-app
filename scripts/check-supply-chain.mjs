@@ -285,6 +285,27 @@ const scanPayloadFilenames = () => {
   });
 };
 
+const validateWorkflowSecurity = () => {
+  const workflowFiles = collectFiles((filePath) => {
+    const relative = rel(filePath);
+    return relative.startsWith(".github/workflows/")
+      && [".yml", ".yaml"].includes(path.extname(filePath));
+  });
+
+  for (const filePath of workflowFiles) {
+    const source = readText(filePath);
+    if (/\bpull_request_target\b/.test(source)) {
+      failures.push(`${rel(filePath)} uses pull_request_target, which can run fork code in a privileged context`);
+    }
+    if (/(^|\n)\s*id-token\s*:\s*write\s*(?:#.*)?(?:\n|$)/.test(source)) {
+      failures.push(`${rel(filePath)} grants id-token: write; keep OIDC publish credentials isolated from PR workflows`);
+    }
+    if (/(^|\n)\s*permissions\s*:\s*write-all\s*(?:#.*)?(?:\n|$)/.test(source)) {
+      failures.push(`${rel(filePath)} grants permissions: write-all; use least-privilege workflow permissions`);
+    }
+  }
+};
+
 validateNpmrc();
 for (const packageJsonPath of collectFiles((_, fileName) => fileName === "package.json")) {
   validatePackageJson(packageJsonPath);
@@ -292,6 +313,7 @@ for (const packageJsonPath of collectFiles((_, fileName) => fileName === "packag
 validatePackageLock();
 scanIndicators();
 scanPayloadFilenames();
+validateWorkflowSecurity();
 
 const result = {
   passed: failures.length === 0,
@@ -304,6 +326,7 @@ const result = {
     registryHost: "registry.npmjs.org",
     gitUrlDependenciesBlocked: true,
     miniShaiHuludTanstackIocs: true,
+    privilegedPrWorkflowsBlocked: true,
   },
 };
 

@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "check:supply-chain": "node scripts/check-supply-chain.mjs",
-    "log:omission": "node scripts/log-omission.mjs"
+    "log:omission": "node scripts/log-omission.mjs",
+    "setup:hooks": "git config core.hooksPath .githooks"
   }
 }

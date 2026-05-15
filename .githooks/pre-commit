@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+echo "Running supply-chain check before commit..."
+node scripts/check-supply-chain.mjs
